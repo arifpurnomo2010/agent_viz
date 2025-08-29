@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fase Pengembangan Agen</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .phases-container {
+            padding: 40px 20px;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(180deg, #4facfe, #00f2fe, #43e97b, #38f9d7);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 3px;
+        }
+        
+        .phase {
+            padding: 20px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+            margin-bottom: 60px;
+        }
+        
+        .phase::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -13px;
+            background-color: white;
+            border: 4px solid;
+            top: 30px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .left {
+            left: 0;
+        }
+        
+        .right {
+            left: 50%;
+        }
+        
+        .right::after {
+            left: -13px;
+        }
+        
+        .phase-1::after { border-color: #ff6b6b; }
+        .phase-2::after { border-color: #4ecdc4; }
+        .phase-3::after { border-color: #45b7d1; }
+        .phase-4::after { border-color: #96ceb4; }
+        
+        .content {
+            padding: 30px;
+            background: white;
+            position: relative;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-left: 5px solid;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .phase-1 .content { border-left-color: #ff6b6b; }
+        .phase-2 .content { border-left-color: #4ecdc4; }
+        .phase-3 .content { border-left-color: #45b7d1; }
+        .phase-4 .content { border-left-color: #96ceb4; }
+        
+        .content::before {
+            content: '';
+            height: 0;
+            position: absolute;
+            top: 30px;
+            width: 0;
+            z-index: 1;
+            border: medium solid;
+        }
+        
+        .right .content::before {
+            left: -15px;
+            border-width: 15px 15px 15px 0;
+            border-color: transparent white transparent transparent;
+        }
+        
+        .left .content::before {
+            right: -15px;
+            border-width: 15px 0 15px 15px;
+            border-color: transparent transparent transparent white;
+        }
+        
+        .phase-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .phase-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+        
+        .phase-1 .phase-number { background: #ff6b6b; }
+        .phase-2 .phase-number { background: #4ecdc4; }
+        .phase-3 .phase-number { background: #45b7d1; }
+        .phase-4 .phase-number { background: #96ceb4; }
+        
+        .phase-title {
+            flex: 1;
+        }
+        
+        .phase-title h3 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .phase-subtitle {
+            color: #666;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .objective {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #17a2b8;
+        }
+        
+        .objective h4 {
+            color: #17a2b8;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .activities {
+            margin: 20px 0;
+        }
+        
+        .activities h4 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .activity-list {
+            list-style: none;
+        }
+        
+        .activity-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .activity-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-list li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            top: 12px;
+            color: #007bff;
+            font-size: 0.8rem;
+        }
+        
+        .activity-list li strong {
+            color: #333;
+        }
+        
+        .result {
+            background: #e8f5e8;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid #28a745;
+        }
+        
+        .result h4 {
+            color: #28a745;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .result p {
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .progress-bar {
+            background: #f0f0f0;
+            border-radius: 15px;
+            padding: 3px;
+            margin: 20px 0;
+        }
+        
+        .progress-fill {
+            height: 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+            transition: width 2s ease;
+        }
+        
+        .phase-1 .progress-fill {
+            background: linear-gradient(90deg, #ff6b6b, #ee5a52);
+            width: 25%;
+        }
+        
+        .phase-2 .progress-fill {
+            background: linear-gradient(90deg, #4ecdc4, #44a08d);
+            width: 50%;
+        }
+        
+        .phase-3 .progress-fill {
+            background: linear-gradient(90deg, #45b7d1, #3498db);
+            width: 75%;
+        }
+        
+        .phase-4 .progress-fill {
+            background: linear-gradient(90deg, #96ceb4, #2ecc71);
+            width: 100%;
+        }
+        
+        @media screen and (max-width: 768px) {
+            .timeline::before {
+                left: 31px;
+            }
+            
+            .phase {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .phase::after {
+                left: 18px;
+            }
+            
+            .right {
+                left: 0%;
+            }
+            
+            .right::after {
+                left: 18px;
+            }
+            
+            .content::before {
+                display: none;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .header p {
+                font-size: 1rem;
+            }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 Fase Pengembangan Agen</h1>
+            <p>Roadmap Pengembangan Sistem Multi-Agen untuk Otomatisasi Alokasi Feedback Warga</p>
+        </div>
+        
+        <div class="phases-container">
+            <div class="timeline">
+                <!-- Fase 1 -->
+                <div class="phase phase-1 left fade-in">
+                    <div class="content">
+                        <div class="phase-header">
+                            <div class="phase-number">1</div>
+                            <div class="phase-title">
+                                <h3>Fondasi dan Pembuatan Prototipe (MVP)</h3>
+                                <div class="phase-subtitle">Membangun konsep dasar yang dapat dibuktikan</div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-bar">
+                            <div class="progress-fill">25% Complete</div>
+                        </div>
+                        
+                        <div class="objective">
+                            <h4>🎯 Tujuan</h4>
+                            <p>Membangun alur kerja inti dari awal hingga akhir dengan fungsionalitas dasar untuk membuktikan konsep.</p>
+                        </div>
+                        
+                        <div class="activities">
+                            <h4>📋 Aktivitas Utama</h4>
+                            <ul class="activity-list">
+                                <li><strong>Setup Infrastruktur:</strong> Menyiapkan lingkungan cloud dan database awal</li>
+                                <li><strong>Pengembangan Agen Ingesti Awal:</strong> Membuat script untuk memproses data dari satu sumber (CSV)</li>
+                                <li><strong>Adaptasi Kode Analisis:</strong> Mengintegrasikan logika dari app.py sebagai model analisis tunggal</li>
+                                <li><strong>Pembuatan Knowledge Base v1:</strong> Mengubah file "OPD kota X.txt" menjadi format terstruktur</li>
+                                <li><strong>Pengembangan Agen Alokasi RAG Sederhana:</strong> Membangun fungsi RAG dasar</li>
+                                <li><strong>UI Sederhana:</strong> Membuat interface internal untuk menampilkan hasil</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="result">
+                            <h4>✅ Hasil</h4>
+                            <p>Sebuah prototipe fungsional yang dapat menerima file CSV berisi feedback dan secara otomatis mengalokasikannya ke OPD yang relevan.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fase 2 -->
+                <div class="phase phase-2 right fade-in">
+                    <div class="content">
+                        <div class="phase-header">
+                            <div class="phase-number">2</div>
+                            <div class="phase-title">
+                                <h3>Implementasi Sistem Multi-Agen & RAG Lanjutan</h3>
+                                <div class="phase-subtitle">Memecah sistem monolitik menjadi multi-agen yang canggih</div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-bar">
+                            <div class="progress-fill">50% Complete</div>
+                        </div>
+                        
+                        <div class="objective">
+                            <h4>🎯 Tujuan</h4>
+                            <p>Memecah model monolitik menjadi sistem multi-agen yang lebih canggih dan memperkuat kapabilitas RAG.</p>
+                        </div>
+                        
+                        <div class="activities">
+                            <h4>📋 Aktivitas Utama</h4>
+                            <ul class="activity-list">
+                                <li><strong>Dekomposisi Agen Analis:</strong> Membangun agen terpisah untuk Topik, Sentimen/Urgensi, dan Entitas</li>
+                                <li><strong>Pengayaan Knowledge Base:</strong> Riset dan wawancara dengan perwakilan Pemkot X untuk memperkaya knowledge base</li>
+                                <li><strong>Peningkatan Mekanisme RAG:</strong> Menggunakan teknik embedding dan vector search</li>
+                                <li><strong>Logika Alokasi Kompleks:</strong> Menambahkan aturan bisnis untuk kasus multi-OPD</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="result">
+                            <h4>✅ Hasil</h4>
+                            <p>Sistem multi-agen yang lebih akurat, mampu menangani kasus-kasus ambigu, dan memberikan justifikasi alokasi yang lebih baik.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fase 3 -->
+                <div class="phase phase-3 left fade-in">
+                    <div class="content">
+                        <div class="phase-header">
+                            <div class="phase-number">3</div>
+                            <div class="phase-title">
+                                <h3>Skalabilitas, Integrasi, dan Visualisasi</h3>
+                                <div class="phase-subtitle">Persiapan untuk produksi dan integrasi sistem</div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-bar">
+                            <div class="progress-fill">75% Complete</div>
+                        </div>
+                        
+                        <div class="objective">
+                            <h4>🎯 Tujuan</h4>
+                            <p>Mempersiapkan agen untuk menangani volume data besar secara real-time dan mengintegrasikannya dengan sistem Pemkot X.</p>
+                        </div>
+                        
+                        <div class="activities">
+                            <h4>📋 Aktivitas Utama</h4>
+                            <ul class="activity-list">
+                                <li><strong>Pengembangan Agen Ingesti Lanjutan:</strong> Koneksi langsung ke API media sosial (Twitter, YouTube, dll.)</li>
+                                <li><strong>Optimasi Kinerja:</strong> Memproses ribuan feedback per hari dengan latensi minimal</li>
+                                <li><strong>Pembuatan API:</strong> Membangun API untuk integrasi dengan sistem lain</li>
+                                <li><strong>Pengembangan Dashboard Interaktif:</strong> Dashboard berbasis web untuk pimpinan dan kepala OPD</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="result">
+                            <h4>✅ Hasil</h4>
+                            <p>Platform yang siap produksi, terintegrasi, dan mampu memberikan wawasan strategis kepada pengambil keputusan.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fase 4 -->
+                <div class="phase phase-4 right fade-in">
+                    <div class="content">
+                        <div class="phase-header">
+                            <div class="phase-number">4</div>
+                            <div class="phase-title">
+                                <h3>Optimalisasi dan Pembelajaran Mandiri</h3>
+                                <div class="phase-subtitle">Sistem yang terus belajar dan berkembang</div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-bar">
+                            <div class="progress-fill">100% Complete</div>
+                        </div>
+                        
+                        <div class="objective">
+                            <h4>🎯 Tujuan</h4>
+                            <p>Mengimplementasikan mekanisme pembelajaran berkelanjutan untuk memastikan akurasi agen terus meningkat seiring waktu.</p>
+                        </div>
+                        
+                        <div class="activities">
+                            <h4>📋 Aktivitas Utama</h4>
+                            <ul class="activity-list">
+                                <li><strong>Implementasi Fitur Umpan Balik:</strong> Fitur "Setuju" atau "Koreksi Alokasi" di dashboard</li>
+                                <li><strong>Pipeline Fine-tuning Otomatis:</strong> Pelatihan ulang model menggunakan data umpan balik terverifikasi</li>
+                                <li><strong>Monitoring & Alerting:</strong> Sistem pemantauan untuk deteksi penurunan akurasi atau anomali</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="result">
+                            <h4>✅ Hasil</h4>
+                            <p>Sebuah sistem yang cerdas dan adaptif, yang tidak hanya mengotomatisasi pekerjaan tetapi juga menjadi lebih baik dalam melakukannya dari waktu ke waktu.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Intersection Observer untuk animasi fade-in
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe semua elemen fade-in
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Animasi progress bar saat terlihat
+        const progressObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const progressFill = entry.target.querySelector('.progress-fill');
+                    if (progressFill) {
+                        progressFill.style.width = progressFill.style.width;
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.phase').forEach(phase => {
+            progressObserver.observe(phase);
+        });
+
+        // Smooth scrolling untuk navigasi (jika ada)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
